@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teste de 60 segundos — balões</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#10140f; color:#f7fee7; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 16px; }
+  .card { background:#1a2418; border-radius:16px; padding:18px; }
+  button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border-radius:10px; background:#0e140d; color:#fff; border:1px solid #33402c; }
+  a { display:inline-block; margin-top:8px; background:#a3e635; color:#142006; font-weight:800; text-decoration:none; padding:12px 14px; border-radius:10px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="box"></div></div>
+<script>
+const NEXT = "oferta.html";
+const Q = [
+  ["Como você define a quantidade de balões?", [["No olho", "qtd", 18], ["Copio o último evento", "qtd", 10], ["Conto um metro já montado", "ok", 0]]],
+  ["O orçamento vai por escrito antes da compra do material?", [["Quase nunca", "orc", 16], ["Só o valor total no Zap", "orc", 8], ["Lista material, mão de obra e data", "ok", 0]]],
+  ["O sinal tem prazo de cancelamento escrito?", [["Não cobro sinal", "sinal", 12], ["Cobro e explico de boca", "sinal", 14], ["Valor e prazo no texto", "ok", 0]]],
+  ["Frete e desmontagem entram na lista?", [["O cliente descobre no dia", "orc", 14], ["Às vezes", "orc", 6], ["Está escrito o que não entra", "ok", 0]]],
+  ["Você separa 5, 9 e 12 polegadas?", [["Uso um número só", "qtd", 12], ["Separo na hora da compra", "qtd", 6], ["Conto cada tamanho", "ok", 0]]],
+  ["O que mais dá prejuízo?", [["Faltar balão", "qtd", 10], ["Preço sem material", "orc", 10], ["Evento cancelado sem sinal", "sinal", 10]]]
+];
+let step = 0, score = 0;
+const hits = { qtd: 0, orc: 0, sinal: 0 };
+function draw() {
+  const box = document.getElementById("box");
+  if (step >= Q.length) {
+    let g = "qtd", best = -1;
+    Object.keys(hits).forEach(function (k) { if (hits[k] > best) { best = hits[k]; g = k; } });
+    const nome = { qtd: "Quantidade no chute", orc: "Orçamento incompleto", sinal: "Sinal sem regra" }[g];
+    box.innerHTML = "<h1>" + nome + "</h1><p>Índice " + Math.min(96, Math.max(8, score)) + "/100. A página seguinte calcula com a medida que você informar.</p><a href='" + NEXT + "?perfil=" + encodeURIComponent(nome) + "&score=" + score + "&gargalo=" + g + "'>Ver a oferta</a>";
+    return;
+  }
+  box.innerHTML = "<h2>" + Q[step][0] + "</h2>";
+  Q[step][1].forEach(function (o) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o[0];
+    b.onclick = function () { score += o[2]; if (o[1] !== "ok") hits[o[1]] += o[2]; step += 1; draw(); };
+    box.appendChild(b);
+  });
+}
+draw();
+</script>
+</body>
+</html>

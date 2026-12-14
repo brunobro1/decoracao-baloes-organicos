@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Balões orgânicos — quantidade e orçamento</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#10140f; color:#f7fee7; }
+  .wrap { max-width:920px; margin:0 auto; padding:24px 16px 64px; }
+  .banner { display:none; background:#243022; padding:12px; text-align:center; }
+  img { width:100%; border-radius:14px; }
+  .card { background:#1a2418; border-radius:16px; padding:16px; margin:14px 0; }
+  a.cta { background:#a3e635; color:#142006; font-weight:800; text-decoration:none; padding:12px 14px; border-radius:10px; }
+  input { width:100%; margin-top:4px; padding:8px; background:#0e140d; color:#fff; border:1px solid #33402c; border-radius:8px; }
+  label { color:#c6d4b4; font-size:13px; display:block; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; } td, th { border:1px solid #33402c; padding:8px; text-align:left; }
+</style>
+</head>
+<body>
+<div class="banner" id="b"></div>
+<div class="wrap">
+  <h1>Conte o metro antes de comprar o balão. Mande o orçamento por escrito.</h1>
+  <p>Ferramenta para quem monta festa. Sem promessa de agenda cheia. A quantidade sai da sua medida, não de uma média inventada.</p>
+  <img src="criativos/capa-hero-16x9.jpg" alt="Guirlanda orgânica em sala clara" />
+  <p><a class="cta" href="#oferta">Ver por R$ 67</a> <a href="index.html">Teste de 60s</a></p>
+  <div class="card">
+    <h2>Conta ao vivo</h2>
+    <label>Metros<input id="m" type="number" value="2"></label>
+    <label>Balões que você contou em 1 metro<input id="u" type="number" value="20"></label>
+    <label>Perda %<input id="p" type="number" value="10"></label>
+    <p>Total previsto: <strong id="t"></strong>. Troque o 20 pela sua contagem. O 20 é só exemplo de tela.</p>
+  </div>
+  <img src="criativos/antes-depois-16x9.jpg" alt="Cluster falho e guirlanda completa" />
+  <div class="card">
+    <table>
+      <tr><th></th><th>Chute</th><th>Este portal</th></tr>
+      <tr><td>Quantidade</td><td>Olho ou cópia do último evento</td><td>Metros × contagem medida × perda</td></tr>
+      <tr><td>Orçamento</td><td>Um valor no Zap</td><td>Material, mão de obra, data e o que não entra</td></tr>
+      <tr><td>Sinal</td><td>Combinado de boca</td><td>Valor e prazo no texto, com o aviso legal resumido</td></tr>
+      <tr><td>Renda garantida</td><td>Às vezes no anúncio</td><td>Não fazemos</td></tr>
+    </table>
+  </div>
+  <div class="card" id="oferta">
+    <h2>R$ 67</h2>
+    <p>Calculadora, orçamento de WhatsApp, checklist de montagem, paletas de partida, plano de 14 dias, contrato modelo e backup JSON.</p>
+    <h3>Atalho opcional — R$ 27</h3>
+    <p>20 paletas com códigos e o contrato com política de sinal para copiar. O app principal já orça.</p>
+    <p><a class="cta" href="#etica">Quero Acesso Vitalício por R$ 67 →</a></p>
+  </div>
+  <div class="card" id="etica">
+    <h2>Teto ético</h2>
+    <p>Operação de decoração. Sem faturamento prometido e sem depoimento. Garantia de 7 dias corridos na plataforma quando publicado (CDC Art. 49). O contrato modelo não substitui advogado. Orçamento aprovado só muda com novo acordo (CDC Art. 40).</p>
+  </div>
+</div>
+<script>
+function calc() {
+  const m = parseFloat(document.getElementById("m").value) || 0;
+  const u = parseFloat(document.getElementById("u").value) || 0;
+  const p = 1 + (parseFloat(document.getElementById("p").value) || 0) / 100;
+  document.getElementById("t").textContent = String(Math.ceil(m * u * p)) + " balões";
+}
+["m", "u", "p"].forEach(function (id) { document.getElementById(id).oninput = calc; });
+calc();
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (!q.get("perfil")) return;
+  const b = document.getElementById("b");
+  b.style.display = "block";
+  b.textContent = "Diagnóstico: " + q.get("perfil") + " · índice " + (q.get("score") || "-") + "/100.";
+})();
+</script>
+</body>
+</html>
